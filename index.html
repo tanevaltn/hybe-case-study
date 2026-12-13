@@ -5,19 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HYBE Case Study · аналитический проект</title>
 
-  <!-- Запасные шрифты Google Fonts (работают сразу, пока не загружены кастомные в папку fonts/) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pacifico&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
-  <!-- Библиотека для интерактивных круговых и столбчатых диаграмм -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
 
-  <!-- Верхняя панель навигации в стиле Phoning -->
+  <!-- Top navigation -->
   <header class="topbar">
     <div class="topbar-inner">
       <button id="backBtn" class="circle-btn hidden" aria-label="назад в меню" title="вернуться на главную">
@@ -25,7 +23,6 @@
       </button>
 
       <a href="#home" class="brand-mini" data-nav="home">
-        <img src="stickers/cat.png" alt="" class="mini-sticker" onerror="this.style.display='none'" />
         <span>hybe.analytics</span>
       </a>
 
@@ -42,10 +39,9 @@
 
   <main class="container">
 
-    <!-- ==================== ГЛАВНАЯ СТРАНИЦА (ХАБ) ==================== -->
+    <!-- ==================== HOME ==================== -->
     <section id="home" class="view active">
 
-      <!-- Главный баннер (можно подложить фон images/bg-pixel-sky.jpg) -->
       <div class="hero-card">
         <div class="hero-bg" style="background-image: url('images/bg-pixel-sky.jpg');"></div>
         <div class="hero-overlay"></div>
@@ -56,7 +52,6 @@
             <span class="tag-pill tag-blue">data &amp; ethics research</span>
           </div>
 
-          <!-- Фирменный микс шрифтов с градиентом и чёрной обводкой (как Attention / NewJeans) -->
           <h1 class="y2k-title" aria-label="HYBE Case Study">
             <span class="f-genty">H</span><span class="f-helv">Y</span><span class="f-alagard">B</span><span class="f-brush">E</span>
             <span class="title-space"></span>
@@ -68,13 +63,10 @@
           <p class="hero-subtitle">
             Исследование корпоративного управления, этических рисков и финансовых последствий в медиаконгломерате HYBE Corporation на основе открытой отчётности, судебных решений и официальных заявлений.
           </p>
-
-          <!-- Плавающий стикер-кот справа (вырезанный из фото 6) -->
-          <img src="stickers/cat.png" alt="пиксельный кот" class="hero-sticker" onerror="this.style.display='none'" />
         </div>
       </div>
 
-      <!-- Быстрая математическая сводка в стиле карточек All About Me -->
+      <!-- KPI summary -->
       <div class="kpi-strip">
         <div class="kpi-card bg-grad-blue">
           <span class="kpi-num">–38,4%</span>
@@ -94,18 +86,16 @@
         </div>
       </div>
 
-      <!-- Меню выбора раздела (в стиле NewJeans.kr — Please select the service) -->
+      <!-- Section selector -->
       <div class="service-header">
         <div class="oval-badge oval-blue">select section</div>
         <p class="service-hint">нажмите на нужную карточку, чтобы открыть раздел с аналитикой, таблицами и источниками</p>
       </div>
 
       <div class="sections-grid">
-        <!-- Кнопка 1 -->
         <button class="service-card" data-nav="sec1">
           <div class="service-thumb" style="background-image: url('images/bg-city-tv.jpg');">
             <span class="sec-num">01</span>
-            <img src="stickers/folder.png" alt="" class="card-sticker" onerror="this.style.display='none'" />
           </div>
           <div class="service-body">
             <span class="capsule-btn cap-lime">этические стандарты: безопасность мероприятий и возрастные границы в маркетинге</span>
@@ -113,11 +103,9 @@
           </div>
         </button>
 
-        <!-- Кнопка 2 -->
         <button class="service-card" data-nav="sec2">
           <div class="service-thumb" style="background-image: url('images/bg-lockers.jpg');">
             <span class="sec-num">02</span>
-            <img src="stickers/zip.png" alt="" class="card-sticker" onerror="this.style.display='none'" />
           </div>
           <div class="service-body">
             <span class="capsule-btn cap-pink">корпоративная этика, кадры и внутренняя культура компании</span>
@@ -125,11 +113,9 @@
           </div>
         </button>
 
-        <!-- Кнопка 3 -->
         <button class="service-card" data-nav="sec3">
           <div class="service-thumb" style="background-image: url('images/bg-pixel-game.jpg');">
             <span class="sec-num">03</span>
-            <img src="stickers/jpg.png" alt="" class="card-sticker" onerror="this.style.display='none'" />
           </div>
           <div class="service-body">
             <span class="capsule-btn cap-blue">безопасность, здоровье и рабочая нагрузка артистов</span>
@@ -137,11 +123,9 @@
           </div>
         </button>
 
-        <!-- Кнопка 4 -->
         <button class="service-card" data-nav="sec4">
           <div class="service-thumb" style="background-image: url('images/bg-phoning-3d.jpg');">
             <span class="sec-num">04</span>
-            <img src="stickers/mp3.png" alt="" class="card-sticker" onerror="this.style.display='none'" />
           </div>
           <div class="service-body">
             <span class="capsule-btn cap-yellow">корпоративные скандалы, утечки данных и финансовые риски</span>
@@ -149,11 +133,9 @@
           </div>
         </button>
 
-        <!-- Кнопка 5 -->
         <button class="service-card service-card-wide" data-nav="sec5">
           <div class="service-thumb" style="background-image: url('images/bg-pixel-sky.jpg');">
             <span class="sec-num">05</span>
-            <img src="stickers/png.png" alt="" class="card-sticker" onerror="this.style.display='none'" />
           </div>
           <div class="service-body">
             <span class="capsule-btn cap-lavender">финансы, биржа и цена конфликтов</span>
@@ -162,7 +144,7 @@
         </button>
       </div>
 
-      <!-- Обзорная панель: круговая диаграмма по проекту + методология в стиле All About Me -->
+      <!-- Overview chart & methodology -->
       <div class="two-col-grid">
         <div class="phoning-box">
           <div class="box-head">
@@ -211,7 +193,7 @@
 
     </section>
 
-    <!-- ==================== РАЗДЕЛ 1 ==================== -->
+    <!-- ==================== SECTION 1 ==================== -->
     <section id="sec1" class="view">
       <div class="section-banner" style="background-image: url('images/bg-city-tv.jpg');">
         <div class="banner-overlay"></div>
@@ -254,7 +236,7 @@
             <div class="chart-wrap chart-sm">
               <canvas id="chartSec1"></canvas>
             </div>
-            <p class="chart-note">Возраст младших участников на момент спорных релизов и концептов (красная зона — до 18 лет).</p>
+            <p class="chart-note">Возраст младших участников на момент спорных релизов и концептов (зона риска — до 18 лет).</p>
           </div>
         </div>
 
@@ -272,13 +254,12 @@
           </p>
         </div>
 
-        <!-- Галерея доказательств в рамках #Photo* -->
         <h3 class="gallery-title">доказательная база · #photo*</h3>
         <div class="photo-grid">
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
             <div class="photo-inner">
-              <img src="images/sec1-andteam.jpg" alt="Свидетельства посетительниц фансайна &TEAM" data-filename="images/sec1-andteam.jpg" />
+              <img src="images/1.jpg" alt="Свидетельства посетительниц фансайна &TEAM" data-filename="images/1.jpg" />
             </div>
             <figcaption>#Photo* · свидетельства с фансайна &amp;TEAM (июль 2023)</figcaption>
           </figure>
@@ -286,7 +267,7 @@
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
             <div class="photo-inner">
-              <img src="images/sec1-katseye-debut.jpg" alt="Дебютный образ KATSEYE, июнь 2024" data-filename="images/sec1-katseye-debut.jpg" />
+              <img src="images/2.jpg" alt="Дебютный образ KATSEYE, июнь 2024" data-filename="images/2.jpg" />
             </div>
             <figcaption>#Photo* · дебютный образ KATSEYE (июнь 2024, младшей участнице 16 лет)</figcaption>
           </figure>
@@ -294,7 +275,7 @@
       </article>
     </section>
 
-    <!-- ==================== РАЗДЕЛ 2 ==================== -->
+    <!-- ==================== SECTION 2 ==================== -->
     <section id="sec2" class="view">
       <div class="section-banner" style="background-image: url('images/bg-lockers.jpg');">
         <div class="banner-overlay"></div>
@@ -335,7 +316,6 @@
           </p>
         </div>
 
-        <!-- Две круговые диаграммы + табличка для маткласса -->
         <div class="two-col-grid">
           <div class="phoning-box">
             <div class="box-head">
@@ -364,13 +344,12 @@
           </div>
         </div>
 
-        <!-- Видео-подтверждения в ретро-плеере -->
         <h3 class="gallery-title">видеофрагменты · #video*</h3>
         <div class="video-grid">
           <div class="video-card">
             <div class="photo-window-bar"><span>hanni_live_sep2024.mp4</span><span class="win-x">×</span></div>
             <video controls preload="metadata">
-              <source src="videos/sec2-hanni.mp4" type="video/mp4" />
+              <source src="videos/v1.mp4" type="video/mp4" />
               Ваш браузер не поддерживает видео.
             </video>
             <p class="video-cap">Рассказ Ханни о ситуации на 4-м этаже здания HYBE (сентябрь 2024)</p>
@@ -379,51 +358,50 @@
           <div class="video-card">
             <div class="photo-window-bar"><span>minju_niki_show.mp4</span><span class="win-x">×</span></div>
             <video controls preload="metadata">
-              <source src="videos/sec2-minju-niki.mp4" type="video/mp4" />
+              <source src="videos/v2.mp4" type="video/mp4" />
               Ваш браузер не поддерживает видео.
             </video>
             <p class="video-cap">Эпизод на шоу Минджу (ILLIT) с Ни-Ки и Сону (ENHYPEN)</p>
           </div>
         </div>
 
-        <!-- Фото-подтверждения -->
         <h3 class="gallery-title">документы и скриншоты · #photo*</h3>
         <div class="photo-grid">
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec2-ador-hybeim.jpg" alt="Сравнение официальных отчётов HYBE IM" data-filename="images/sec2-ador-hybeim.jpg" /></div>
+            <div class="photo-inner"><img src="images/3.jpg" alt="Сравнение официальных отчётов HYBE IM" data-filename="images/3.jpg" /></div>
             <figcaption>#Photo* · отчёт HYBE IM от 30.09.2024 и коррекция от 04.11.2024</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec2-lee-jaesang.jpg" alt="Выдержка судебных материалов о Ли Чжэсане" data-filename="images/sec2-lee-jaesang.jpg" /></div>
+            <div class="photo-inner"><img src="images/4.jpg" alt="Выдержка судебных материалов о Ли Чжэсане" data-filename="images/4.jpg" /></div>
             <figcaption>#Photo* · позиция стороны истцов в суде относительно Ли Чжэсана</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec2-lee-dokyong.jpg" alt="Цитата Ли Догён из материалов спора" data-filename="images/sec2-lee-dokyong.jpg" /></div>
+            <div class="photo-inner"><img src="images/5.jpg" alt="Цитата Ли Догён из материалов спора" data-filename="images/5.jpg" /></div>
             <figcaption>#Photo* · цитата Ли Догён об отсутствии запасного плана</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec2-cho-1.jpg" alt="Комментарий Чо Сонхуна" data-filename="images/sec2-cho-1.jpg" /></div>
+            <div class="photo-inner"><img src="images/6.jpg" alt="Комментарий Чо Сонхуна" data-filename="images/6.jpg" /></div>
             <figcaption>#Photo* · комментарий Чо Сонхуна о «женском коллективе»</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec2-cho-2.jpg" alt="Пост Чо Сонхуна о бассейне" data-filename="images/sec2-cho-2.jpg" /></div>
+            <div class="photo-inner"><img src="images/7.jpg" alt="Пост Чо Сонхуна о бассейне" data-filename="images/7.jpg" /></div>
             <figcaption>#Photo* · публикация Чо Сонхуна от 31 января 2023 года</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec2-ador-staff-profile.jpg" alt="Профиль сотрудницы нового ADOR" data-filename="images/sec2-ador-staff-profile.jpg" /></div>
+            <div class="photo-inner"><img src="images/8.jpg" alt="Профиль сотрудницы нового ADOR" data-filename="images/8.jpg" /></div>
             <figcaption>#Photo* · профиль сотрудницы с указанием места работы в ADOR</figcaption>
           </figure>
         </div>
       </article>
     </section>
 
-    <!-- ==================== РАЗДЕЛ 3 ==================== -->
+    <!-- ==================== SECTION 3 ==================== -->
     <section id="sec3" class="view">
       <div class="section-banner" style="background-image: url('images/bg-pixel-game.jpg');">
         <div class="banner-overlay"></div>
@@ -448,7 +426,6 @@
           </p>
         </div>
 
-        <!-- МАТЕМАТИЧЕСКОЕ СРАВНЕНИЕ 1: Камбэки 5-го поколения -->
         <div class="case-block">
           <h3><span class="dot dot-lime"></span>Конвейерный график релизов: сравнение групп 5-го поколения</h3>
           <p>
@@ -510,7 +487,6 @@
           </p>
         </div>
 
-        <!-- МАТЕМАТИЧЕСКОЕ СРАВНЕНИЕ 2: Волна пауз по здоровью -->
         <div class="case-block">
           <h3><span class="dot dot-lavender"></span>Волна перерывов по здоровью (февраль–август 2026)</h3>
           <p>
@@ -576,7 +552,6 @@
           </div>
         </div>
 
-        <!-- Графики раздела 3 -->
         <div class="two-col-grid">
           <div class="phoning-box">
             <div class="box-head">
@@ -600,63 +575,61 @@
           </div>
         </div>
 
-        <!-- Видео раздела 3 -->
         <h3 class="gallery-title">видеофрагменты · #video*</h3>
         <div class="video-grid">
           <div class="video-card">
             <div class="photo-window-bar"><span>taehyung_tma2022.mp4</span><span class="win-x">×</span></div>
             <video controls preload="metadata">
-              <source src="videos/sec3-tma-v.mp4" type="video/mp4" />
+              <source src="videos/v3.mp4" type="video/mp4" />
             </video>
             <p class="video-cap">Выступление BTS на премии TMA 2022 (неисправный наушник)</p>
           </div>
           <div class="video-card">
             <div class="photo-window-bar"><span>soobin_txt_trainee.mp4</span><span class="win-x">×</span></div>
             <video controls preload="metadata">
-              <source src="videos/sec3-soobin-txt.mp4" type="video/mp4" />
+              <source src="videos/v4.mp4" type="video/mp4" />
             </video>
             <p class="video-cap">Эфир Субина (TXT) о тренировках в стажёрские годы (август 2025)</p>
           </div>
         </div>
 
-        <!-- Официальные уведомления Weverse -->
         <h3 class="gallery-title">официальные уведомления и СМИ · #photo*</h3>
         <div class="photo-grid photo-grid-3">
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec3-megan-weverse.jpg" alt="Сообщение Меган на Weverse" data-filename="images/sec3-megan-weverse.jpg" /></div>
+            <div class="photo-inner"><img src="images/9.jpg" alt="Сообщение Меган на Weverse" data-filename="images/9.jpg" /></div>
             <figcaption>#Photo* · сообщение Меган после концерта в Париже</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec3-wion-txt.jpg" alt="Публикация WION о TXT" data-filename="images/sec3-wion-txt.jpg" /></div>
+            <div class="photo-inner"><img src="images/10.jpg" alt="Публикация WION о TXT" data-filename="images/10.jpg" /></div>
             <figcaption>#Photo* · репортаж WION о словах Субина (TXT)</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec3-notice-manon.jpg" alt="Уведомление о паузе Манон" data-filename="images/sec3-notice-manon.jpg" /></div>
+            <div class="photo-inner"><img src="images/11.jpg" alt="Уведомление о паузе Манон" data-filename="images/11.jpg" /></div>
             <figcaption>#Photo* · официальное уведомление о паузе Манон</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec3-notice-moka.jpg" alt="Уведомление BELIFT LAB о Моке" data-filename="images/sec3-notice-moka.jpg" /></div>
+            <div class="photo-inner"><img src="images/12.jpg" alt="Уведомление BELIFT LAB о Моке" data-filename="images/12.jpg" /></div>
             <figcaption>#Photo* · уведомление BELIFT LAB о паузе Моки</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec3-notice-chaewon.jpg" alt="Уведомление Source Music о Чэвон" data-filename="images/sec3-notice-chaewon.jpg" /></div>
+            <div class="photo-inner"><img src="images/13.jpg" alt="Уведомление Source Music о Чэвон" data-filename="images/13.jpg" /></div>
             <figcaption>#Photo* · уведомление Source Music о лечении Чэвон</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec3-notice-sophia.jpg" alt="Уведомление о Софии" data-filename="images/sec3-notice-sophia.jpg" /></div>
+            <div class="photo-inner"><img src="images/14.jpg" alt="Уведомление о Софии" data-filename="images/14.jpg" /></div>
             <figcaption>#Photo* · уведомление о графике Софии (август 2026)</figcaption>
           </figure>
         </div>
       </article>
     </section>
 
-    <!-- ==================== РАЗДЕЛ 4 ==================== -->
+    <!-- ==================== SECTION 4 ==================== -->
     <section id="sec4" class="view">
       <div class="section-banner" style="background-image: url('images/bg-phoning-3d.jpg');">
         <div class="banner-overlay"></div>
@@ -740,7 +713,6 @@
           </p>
         </div>
 
-        <!-- Круговая диаграмма IPO + математическая карточка -->
         <div class="two-col-grid">
           <div class="phoning-box">
             <div class="box-head">
@@ -771,29 +743,29 @@
         <div class="photo-grid">
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec4-aespa-chat.jpg" alt="Эфир YTN с перепиской 2021 года" data-filename="images/sec4-aespa-chat.jpg" /></div>
+            <div class="photo-inner"><img src="images/15.jpg" alt="Эфир YTN с перепиской 2021 года" data-filename="images/15.jpg" /></div>
             <figcaption>#Photo* · эфир YTN: переписка от 2 декабря 2021 года</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec4-hybe-report-1.jpg" alt="Внутренние отчёты HYBE" data-filename="images/sec4-hybe-report-1.jpg" /></div>
+            <div class="photo-inner"><img src="images/16.jpg" alt="Внутренние отчёты HYBE" data-filename="images/16.jpg" /></div>
             <figcaption>#Photo* · еженедельные внутренние отчёты (18 000 страниц)</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec4-kind-report.jpg" alt="Официальный отчёт HYBE на бирже KIND" data-filename="images/sec4-kind-report.jpg" /></div>
+            <div class="photo-inner"><img src="images/17.jpg" alt="Официальный отчёт HYBE на бирже KIND" data-filename="images/17.jpg" /></div>
             <figcaption>#Photo* · отчёт HYBE на бирже KIND (строка 접대비 — в тыс. вон)</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec4-ipo-news.jpg" alt="Новость о передаче дела об IPO в прокуратуру" data-filename="images/sec4-ipo-news.jpg" /></div>
+            <div class="photo-inner"><img src="images/18.jpg" alt="Новость о передаче дела об IPO в прокуратуру" data-filename="images/18.jpg" /></div>
             <figcaption>#Photo* · сообщение СМИ о передаче дела об IPO в прокуратуру</figcaption>
           </figure>
         </div>
       </article>
     </section>
 
-    <!-- ==================== РАЗДЕЛ 5 ==================== -->
+    <!-- ==================== SECTION 5 ==================== -->
     <section id="sec5" class="view">
       <div class="section-banner" style="background-image: url('images/bg-pixel-sky.jpg');">
         <div class="banner-overlay"></div>
@@ -869,7 +841,6 @@
           </p>
         </div>
 
-        <!-- Графики раздела 5 -->
         <div class="two-col-grid">
           <div class="phoning-box">
             <div class="box-head">
@@ -893,7 +864,6 @@
           </div>
         </div>
 
-        <!-- Событийный анализ акций -->
         <div class="case-block">
           <h3><span class="dot dot-blue"></span>Событийный анализ акций KRX: 352820 (корреляция ≠ причинность)</h3>
           <p>
@@ -939,19 +909,19 @@
         <div class="photo-grid">
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec5-mhj-25b-loss.jpg" alt="Новость о суде на 25,5 млрд и убытке 274,5 млрд вон" data-filename="images/sec5-mhj-25b-loss.jpg" /></div>
+            <div class="photo-inner"><img src="images/19.jpg" alt="Новость о суде на 25,5 млрд и убытке 274,5 млрд вон" data-filename="images/19.jpg" /></div>
             <figcaption>#Photo* · Naver (12.02.2026): иск на 25,5 млрд и убыток 274,5 млрд вон</figcaption>
           </figure>
           <figure class="photo-frame" data-lightbox>
             <div class="photo-window-bar"><span class="win-x">×</span></div>
-            <div class="photo-inner"><img src="images/sec5-lawtalk-danielle.jpg" alt="Статья LawTalk News от 30.12.2025" data-filename="images/sec5-lawtalk-danielle.jpg" /></div>
+            <div class="photo-inner"><img src="images/20.jpg" alt="Статья LawTalk News от 30.12.2025" data-filename="images/20.jpg" /></div>
             <figcaption>#Photo* · LawTalk News (30.12.2025): юридическая оценка действий ADOR</figcaption>
           </figure>
         </div>
       </article>
     </section>
 
-    <!-- Декоративная строка ввода Phoning внизу (как на 6-й картинке) -->
+    <!-- Bottom bar -->
     <div class="phoning-bar">
       <span class="phoning-placeholder">исследование подготовлено для портфолио · 8 математический класс</span>
       <button class="phoning-send" data-nav="home" title="наверх">➤</button>
@@ -959,12 +929,12 @@
 
   </main>
 
-  <!-- Подвал с утверждённой подписью -->
+  <!-- Footer -->
   <footer class="site-footer">
     <p>made by Polina I. Taneva · 2026–2027</p>
   </footer>
 
-  <!-- Модальное окно (увеличение фото по клику) -->
+  <!-- Lightbox modal -->
   <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
     <button id="lightboxClose" class="lightbox-close" aria-label="закрыть">×</button>
     <img id="lightboxImg" src="" alt="" />
