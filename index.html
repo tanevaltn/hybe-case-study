@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYBE Case Study · аналитический проект</title>
+
+  <!-- Запасные шрифты Google Fonts (работают сразу, пока не загружены кастомные в папку fonts/) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Pacifico&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+  <!-- Библиотека для интерактивных круговых и столбчатых диаграмм -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Верхняя панель навигации в стиле Phoning -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="backBtn" class="circle-btn hidden" aria-label="назад в меню" title="вернуться на главную">
+        <span>&lt;</span>
+      </button>
+
+      <a href="#home" class="brand-mini" data-nav="home">
+        <img src="stickers/cat.png" alt="" class="mini-sticker" onerror="this.style.display='none'" />
+        <span>hybe.analytics</span>
+      </a>
+
+      <nav class="top-nav">
+        <button class="nav-pill active" data-nav="home">главная</button>
+        <button class="nav-pill" data-nav="sec1">01 · этика</button>
+        <button class="nav-pill" data-nav="sec2">02 · кадры</button>
+        <button class="nav-pill" data-nav="sec3">03 · здоровье</button>
+        <button class="nav-pill" data-nav="sec4">04 · риски</button>
+        <button class="nav-pill" data-nav="sec5">05 · финансы</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== ГЛАВНАЯ СТРАНИЦА (ХАБ) ==================== -->
+    <section id="home" class="view active">
+
+      <!-- Главный баннер (можно подложить фон images/bg-pixel-sky.jpg) -->
+      <div class="hero-card">
+        <div class="hero-bg" style="background-image: url('images/bg-pixel-sky.jpg');"></div>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+          <div class="hero-badges">
+            <span class="tag-pill tag-lime">case study · 2024–2026</span>
+            <span class="tag-pill tag-blue">data &amp; ethics research</span>
+          </div>
+
+          <!-- Фирменный микс шрифтов с градиентом и чёрной обводкой (как Attention / NewJeans) -->
+          <h1 class="y2k-title" aria-label="HYBE Case Study">
+            <span class="f-genty">H</span><span class="f-helv">Y</span><span class="f-alagard">B</span><span class="f-brush">E</span>
+            <span class="title-space"></span>
+            <span class="f-bello">C</span><span class="f-helv">a</span><span class="f-fairfax">s</span><span class="f-alagard">e</span>
+            <span class="title-space"></span>
+            <span class="f-genty">S</span><span class="f-helv">tudy</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Исследование корпоративного управления, этических рисков и финансовых последствий в медиаконгломерате HYBE Corporation на основе открытой отчётности, судебных решений и официальных заявлений.
+          </p>
+
+          <!-- Плавающий стикер-кот справа (вырезанный из фото 6) -->
+          <img src="stickers/cat.png" alt="пиксельный кот" class="hero-sticker" onerror="this.style.display='none'" />
+        </div>
+      </div>
+
+      <!-- Быстрая математическая сводка в стиле карточек All About Me -->
+      <div class="kpi-strip">
+        <div class="kpi-card bg-grad-blue">
+          <span class="kpi-num">–38,4%</span>
+          <span class="kpi-label">пересмотр сделки ADOR / HYBE IM после огласки</span>
+        </div>
+        <div class="kpi-card bg-grad-pink">
+          <span class="kpi-num">31,25%</span>
+          <span class="kpi-label">активных артисток HYBE на паузе по здоровью (2026)</span>
+        </div>
+        <div class="kpi-card bg-grad-lime">
+          <span class="kpi-num">+170,1%</span>
+          <span class="kpi-label">рост представительских расходов в отчёте KIND</span>
+        </div>
+        <div class="kpi-card bg-grad-lavender">
+          <span class="kpi-num">–73,2%</span>
+          <span class="kpi-label">падение выручки ADOR за период конфликта</span>
+        </div>
+      </div>
+
+      <!-- Меню выбора раздела (в стиле NewJeans.kr — Please select the service) -->
+      <div class="service-header">
+        <div class="oval-badge oval-blue">select section</div>
+        <p class="service-hint">нажмите на нужную карточку, чтобы открыть раздел с аналитикой, таблицами и источниками</p>
+      </div>
+
+      <div class="sections-grid">
+        <!-- Кнопка 1 -->
+        <button class="service-card" data-nav="sec1">
+          <div class="service-thumb" style="background-image: url('images/bg-city-tv.jpg');">
+            <span class="sec-num">01</span>
+            <img src="stickers/folder.png" alt="" class="card-sticker" onerror="this.style.display='none'" />
+          </div>
+          <div class="service-body">
+            <span class="capsule-btn cap-lime">этические стандарты: безопасность мероприятий и возрастные границы в маркетинге</span>
+            <p class="service-desc">Фансайн &amp;TEAM, возрастные рамки в релизах Teen Top и KATSEYE, разбор реакции компании.</p>
+          </div>
+        </button>
+
+        <!-- Кнопка 2 -->
+        <button class="service-card" data-nav="sec2">
+          <div class="service-thumb" style="background-image: url('images/bg-lockers.jpg');">
+            <span class="sec-num">02</span>
+            <img src="stickers/zip.png" alt="" class="card-sticker" onerror="this.style.display='none'" />
+          </div>
+          <div class="service-body">
+            <span class="capsule-btn cap-pink">корпоративная этика, кадры и внутренняя культура компании</span>
+            <p class="service-desc">Репутация топ-менеджмента, кейс Ханни в парламенте, Blind и пересмотр отчёта на 4,16 млрд вон.</p>
+          </div>
+        </button>
+
+        <!-- Кнопка 3 -->
+        <button class="service-card" data-nav="sec3">
+          <div class="service-thumb" style="background-image: url('images/bg-pixel-game.jpg');">
+            <span class="sec-num">03</span>
+            <img src="stickers/jpg.png" alt="" class="card-sticker" onerror="this.style.display='none'" />
+          </div>
+          <div class="service-body">
+            <span class="capsule-btn cap-blue">безопасность, здоровье и рабочая нагрузка артистов</span>
+            <p class="service-desc">Сравнение камбэков 5-го поколения (нормировка по N), волна пауз по здоровью в 2026, безопасность туров.</p>
+          </div>
+        </button>
+
+        <!-- Кнопка 4 -->
+        <button class="service-card" data-nav="sec4">
+          <div class="service-thumb" style="background-image: url('images/bg-phoning-3d.jpg');">
+            <span class="sec-num">04</span>
+            <img src="stickers/mp3.png" alt="" class="card-sticker" onerror="this.style.display='none'" />
+          </div>
+          <div class="service-body">
+            <span class="capsule-btn cap-yellow">корпоративные скандалы, утечки данных и финансовые риски</span>
+            <p class="service-desc">18 000 страниц внутренних отчётов, аудит KIND, утечка визы и уголовное дело об IPO на 263,1 млрд вон.</p>
+          </div>
+        </button>
+
+        <!-- Кнопка 5 -->
+        <button class="service-card service-card-wide" data-nav="sec5">
+          <div class="service-thumb" style="background-image: url('images/bg-pixel-sky.jpg');">
+            <span class="sec-num">05</span>
+            <img src="stickers/png.png" alt="" class="card-sticker" onerror="this.style.display='none'" />
+          </div>
+          <div class="service-body">
+            <span class="capsule-btn cap-lavender">финансы, биржа и цена конфликтов</span>
+            <p class="service-desc">Событийный анализ акций KRX: 352820, статистика судов, падение выручки ADOR и правило «корреляция ≠ причинность».</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Обзорная панель: круговая диаграмма по проекту + методология в стиле All About Me -->
+      <div class="two-col-grid">
+        <div class="phoning-box">
+          <div class="box-head">
+            <div class="oval-badge oval-pink">Data Overview</div>
+            <span class="box-sub">КАТЕГОРИИ ИССЛЕДОВАНИЯ</span>
+          </div>
+          <div class="chart-wrap chart-sm">
+            <canvas id="chartHomeOverview"></canvas>
+          </div>
+          <p class="chart-note">Распределение разобранных кейсов (n = 19) по ключевым зонам корпоративного риска HYBE.</p>
+        </div>
+
+        <div class="phoning-box">
+          <div class="box-head">
+            <div class="oval-badge oval-lime">Methodology</div>
+            <span class="box-sub">КАК ПРОВЕРЯЛИСЬ ДАННЫЕ</span>
+          </div>
+          <div class="dotted-list">
+            <div class="dotted-row">
+              <span class="d-key">Первоисточники</span>
+              <span class="d-val">Отчёты биржи KIND, DART, Weverse</span>
+            </div>
+            <div class="dotted-row">
+              <span class="d-key">Правовая база</span>
+              <span class="d-val">Решения судов Сеула, аудит парламента</span>
+            </div>
+            <div class="dotted-row">
+              <span class="d-key">Принцип фактов</span>
+              <span class="d-val">Отделяем доказанное от позиций сторон</span>
+            </div>
+            <div class="dotted-row">
+              <span class="d-key">Математика</span>
+              <span class="d-val">Нормировка на N, медианы, дельта в %</span>
+            </div>
+            <div class="dotted-row">
+              <span class="d-key">Критичность</span>
+              <span class="d-val">Корреляция акций ≠ прямая причинность</span>
+            </div>
+            <div class="dotted-row">
+              <span class="d-key">Период данных</span>
+              <span class="d-val">2011–2026 (актуализировано дек. 2026)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 1 ==================== -->
+    <section id="sec1" class="view">
+      <div class="section-banner" style="background-image: url('images/bg-city-tv.jpg');">
+        <div class="banner-overlay"></div>
+        <div class="banner-inner">
+          <span class="tag-pill tag-lime">раздел 01 · ethics &amp; boundaries</span>
+          <h2>этические стандарты: безопасность мероприятий и возрастные границы в маркетинге</h2>
+        </div>
+      </div>
+
+      <article class="content-card">
+        <p class="lead-text">
+          В K-pop индустрии компании часто ставят просмотры и жёсткий контроль выше комфорта людей — причём страдают и артисты, и зрители. У HYBE это хорошо видно на примерах как работы с фанатами, так и возрастных границ в музыкальных релизах.
+        </p>
+
+        <div class="two-col-grid">
+          <div class="phoning-box">
+            <div class="box-head">
+              <div class="oval-badge oval-blue">Case 1.1</div>
+              <span class="box-sub">ФАНСАЙН &amp;TEAM</span>
+            </div>
+            <p>
+              8 июля 2023 года на офлайн-встрече группы &amp;TEAM с фанатами охрана искала скрытые камеры и диктофоны, но перешла личные границы. По рассказам девушек, сотрудники ощупывали область груди и проверяли нижнее бельё, а некоторых отводили в отдельную комнату и просили приподнять одежду.
+            </p>
+            <p>
+              Истории быстро разошлись по соцсетям и попали в корейские СМИ — уже через два дня подразделению Weverse Shop пришлось опубликовать официальные извинения и пообещать пересмотреть правила досмотра.
+            </p>
+            <div class="dotted-list mt-12">
+              <div class="dotted-row"><span class="d-key">Дата инцидента</span><span class="d-val">8 июля 2023 года</span></div>
+              <div class="dotted-row"><span class="d-key">Подразделение</span><span class="d-val">Weverse Shop (HYBE)</span></div>
+              <div class="dotted-row"><span class="d-key">Реакция</span><span class="d-val">Извинения 10 июля 2023</span></div>
+              <div class="dotted-row"><span class="d-key">Статус факта</span><span class="d-val">Подтверждено официально</span></div>
+            </div>
+          </div>
+
+          <div class="phoning-box">
+            <div class="box-head">
+              <div class="oval-badge oval-pink">Age Limits</div>
+              <span class="box-sub">ВОЗРАСТНЫЕ ГРАНИЦЫ</span>
+            </div>
+            <div class="chart-wrap chart-sm">
+              <canvas id="chartSec1"></canvas>
+            </div>
+            <p class="chart-note">Возраст младших участников на момент спорных релизов и концептов (красная зона — до 18 лет).</p>
+          </div>
+        </div>
+
+        <div class="case-block">
+          <h3><span class="dot dot-pink"></span>Прецедент 2011 года: Teen Top — «No More Perfume on You»</h3>
+          <p>
+            Такой подход появился у руководства ещё задолго до создания HYBE. В 2011 году Бан Ши Хёк написал для группы Teen Top песню о подростке, который изменяет своей девушке с женщиной постарше — при этом самим участникам тогда было от 15 до 18 лет. Спустя годы артисты признались в интервью, что из-за возраста даже не понимали реального подтекста строчек. Сам продюсер позже открыто объяснил, что заложил этот сюжет специально как маркетинговый приём, чтобы привлечь к группе более взрослую женскую аудиторию.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h3><span class="dot dot-lavender"></span>Резкая смена имиджа и кейс KATSEYE — «Gnarly» (2024–2025)</h3>
+          <p>
+            Группа KATSEYE дебютировала в июне 2024 года в обычном подростковом стиле, когда младшей участнице Юнче было 16 лет. Уже в следующих релизах костюмы и хореография стали заметно откровеннее. В августе 2025 года вокруг трека <em>«Gnarly»</em> разгорелся скандал после видео вокального продюсера Pink Slip: он намекнул, что при записи использовали аудиосэмпл из материалов 18+. В официальных продюсерах трека указан Бан Ши Хёк, а Юнче на момент релиза было 17 лет. Этот случай снова поднял вопрос о том, кто в компании отвечает за этический контроль релизов с участием несовершеннолетних.
+          </p>
+        </div>
+
+        <!-- Галерея доказательств в рамках #Photo* -->
+        <h3 class="gallery-title">доказательная база · #photo*</h3>
+        <div class="photo-grid">
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner">
+              <img src="images/sec1-andteam.jpg" alt="Свидетельства посетительниц фансайна &TEAM" data-filename="images/sec1-andteam.jpg" />
+            </div>
+            <figcaption>#Photo* · свидетельства с фансайна &amp;TEAM (июль 2023)</figcaption>
+          </figure>
+
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner">
+              <img src="images/sec1-katseye-debut.jpg" alt="Дебютный образ KATSEYE, июнь 2024" data-filename="images/sec1-katseye-debut.jpg" />
+            </div>
+            <figcaption>#Photo* · дебютный образ KATSEYE (июнь 2024, младшей участнице 16 лет)</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 2 ==================== -->
+    <section id="sec2" class="view">
+      <div class="section-banner" style="background-image: url('images/bg-lockers.jpg');">
+        <div class="banner-overlay"></div>
+        <div class="banner-inner">
+          <span class="tag-pill tag-pink">раздел 02 · corporate culture</span>
+          <h2>корпоративная этика, кадры и внутренняя культура компании</h2>
+        </div>
+      </div>
+
+      <article class="content-card">
+        <div class="case-block">
+          <h3><span class="dot dot-blue"></span>Кадровые решения и репутация руководства</h3>
+          <p>Вопросы к этическим стандартам HYBE начинаются с того, кого компания ставит на ключевые должности:</p>
+          <ul class="clean-list">
+            <li><strong>Пак Дживон (бывший CEO HYBE).</strong> До прихода в компанию он возглавлял Nexon Korea, где в 2016 году выпустил шутер <em>Sudden Attack 2</em>. Из-за скандала вокруг чрезмерной сексуализации женских персонажей игру пришлось закрыть всего через 23 дня после запуска — тем не менее позже он стал гендиректором HYBE.</li>
+            <li><strong>Чо Сонхун (бывший PR-директор HYBE).</strong> В публичных соцсетях он объяснял свой «моложавый вид» тем, что работает в «женском коллективе», а в посте о тренировке в бассейне написал, что «чуть не подцепил девушку, плывшую на спине» — формулировки, вызвавшие резкую критику из-за неуместности для главы корпоративного пиара.</li>
+            <li><strong>Ким Сонхён (NU KIM) и Supreme Boi.</strong> Бывший креативный директор Source Music попадал в скандал из-за удалённой провокационной публикации и неуместных сообщений девушкам в соцсетях. Штатный продюсер Supreme Boi подвергался критике из-за трека 2016 года с сюжетом о насилии и публичной поддержки рэпера Iron после его приговора за домашнее насилие.</li>
+          </ul>
+        </div>
+
+        <div class="case-block">
+          <h3><span class="dot dot-pink"></span>Отношение к артистам внутри компании</h3>
+          <p>
+            <strong>Кейс Ханни (NewJeans) и пробел в трудовом праве.</strong> В сентябре 2024 года Ханни рассказала, что в коридоре 4-го этажа здания HYBE менеджер другой группы сказал при ней: «Игнорируйте её», а руководство не защитило артистку, сославшись на отсутствие записей. 15 октября 2024 года она выступила на слушаниях в Национальной ассамблее Южной Кореи. Министерство труда позже закрыло дело не потому, что опровергло факт, а потому, что по корейским законам айдолы не считаются штатными работниками и не подпадают под закон о защите от травли на рабочем месте.
+          </p>
+          <p>
+            <strong>Внутренние коммуникации.</strong> В закрытом приложении Blind, куда пускают только после проверки корпоративной почты, сотрудники HYBE оставляли оскорбительные комментарии в адрес NewJeans и Чонгука. Похожая проблема проявилась и в соцсетях: с аккаунта сотрудницы обновлённого ADOR (с указанием лейбла в профиле) ставились лайки грубым комментариям против артисток собственного лейбла. А на шоу Минджу (ILLIT) выяснилось, что персонал запугивал младших артистов старшими коллегами (Ни-Ки из ENHYPEN), хотя сами старшие оказались в шоке от таких слухов.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h3><span class="dot dot-lime"></span>Конфликт интересов и история с отчётами ADOR / HYBE IM</h3>
+          <p>
+            В судебных материалах 2025 года юристы приводили слова CEO HYBE Ли Чжэсана о том, что он готов пожертвовать брендом NewJeans в споре с Мин Хи Джин, и слова Ли Догён (тогда вице-президента, а позже главы ADOR) — о том, что после смены руководства у лейбла вообще не было плана работы для группы.
+          </p>
+          <p>
+            Наглядный финансовый пример — официальные раскрытия дочерней компании HYBE IM. 30 сентября 2024 года она отчиталась о сделке с ADOR на <strong>4,163 млрд вон</strong> (13,47% от своей годовой выручки в 30,894 млрд вон), но уже 4 ноября, после того как на это обратили внимание, отчёт скорректировали и снизили сумму до <strong>2,566 млрд вон</strong> (8,30%) — разницу в <strong>1,597 млрд вон (38,4%)</strong> просто срезали.
+          </p>
+        </div>
+
+        <!-- Две круговые диаграммы + табличка для маткласса -->
+        <div class="two-col-grid">
+          <div class="phoning-box">
+            <div class="box-head">
+              <div class="oval-badge oval-lime">ADOR × HYBE IM</div>
+              <span class="box-sub">ПЕРЕСМОТР СДЕЛКИ (МЛРД ВОН)</span>
+            </div>
+            <div class="chart-wrap chart-sm">
+              <canvas id="chartSec2Deal"></canvas>
+            </div>
+            <div class="dotted-list mt-12">
+              <div class="dotted-row"><span class="d-key">Отчёт 30.09.2024</span><span class="d-val">4 163 млн вон (13,47%)</span></div>
+              <div class="dotted-row"><span class="d-key">Коррекция 04.11.2024</span><span class="d-val">2 566 млн вон (8,30%)</span></div>
+              <div class="dotted-row"><span class="d-key">Разница (Δ)</span><span class="d-val"><strong>–1 597 млн (–38,4%)</strong></span></div>
+            </div>
+          </div>
+
+          <div class="phoning-box">
+            <div class="box-head">
+              <div class="oval-badge oval-lavender">Risk Levels</div>
+              <span class="box-sub">СТРУКТУРА ИНЦИДЕНТОВ РАЗДЕЛА</span>
+            </div>
+            <div class="chart-wrap chart-sm">
+              <canvas id="chartSec2Types"></canvas>
+            </div>
+            <p class="chart-note">Разбивка кейсов раздела по уровням: топ-менеджмент и найм (36,4%), внутренняя среда и стафф (36,4%), корпоративные конфликты (27,2%).</p>
+          </div>
+        </div>
+
+        <!-- Видео-подтверждения в ретро-плеере -->
+        <h3 class="gallery-title">видеофрагменты · #video*</h3>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="photo-window-bar"><span>hanni_live_sep2024.mp4</span><span class="win-x">×</span></div>
+            <video controls preload="metadata">
+              <source src="videos/sec2-hanni.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает видео.
+            </video>
+            <p class="video-cap">Рассказ Ханни о ситуации на 4-м этаже здания HYBE (сентябрь 2024)</p>
+          </div>
+
+          <div class="video-card">
+            <div class="photo-window-bar"><span>minju_niki_show.mp4</span><span class="win-x">×</span></div>
+            <video controls preload="metadata">
+              <source src="videos/sec2-minju-niki.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает видео.
+            </video>
+            <p class="video-cap">Эпизод на шоу Минджу (ILLIT) с Ни-Ки и Сону (ENHYPEN)</p>
+          </div>
+        </div>
+
+        <!-- Фото-подтверждения -->
+        <h3 class="gallery-title">документы и скриншоты · #photo*</h3>
+        <div class="photo-grid">
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec2-ador-hybeim.jpg" alt="Сравнение официальных отчётов HYBE IM" data-filename="images/sec2-ador-hybeim.jpg" /></div>
+            <figcaption>#Photo* · отчёт HYBE IM от 30.09.2024 и коррекция от 04.11.2024</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec2-lee-jaesang.jpg" alt="Выдержка судебных материалов о Ли Чжэсане" data-filename="images/sec2-lee-jaesang.jpg" /></div>
+            <figcaption>#Photo* · позиция стороны истцов в суде относительно Ли Чжэсана</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec2-lee-dokyong.jpg" alt="Цитата Ли Догён из материалов спора" data-filename="images/sec2-lee-dokyong.jpg" /></div>
+            <figcaption>#Photo* · цитата Ли Догён об отсутствии запасного плана</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec2-cho-1.jpg" alt="Комментарий Чо Сонхуна" data-filename="images/sec2-cho-1.jpg" /></div>
+            <figcaption>#Photo* · комментарий Чо Сонхуна о «женском коллективе»</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec2-cho-2.jpg" alt="Пост Чо Сонхуна о бассейне" data-filename="images/sec2-cho-2.jpg" /></div>
+            <figcaption>#Photo* · публикация Чо Сонхуна от 31 января 2023 года</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec2-ador-staff-profile.jpg" alt="Профиль сотрудницы нового ADOR" data-filename="images/sec2-ador-staff-profile.jpg" /></div>
+            <figcaption>#Photo* · профиль сотрудницы с указанием места работы в ADOR</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 3 ==================== -->
+    <section id="sec3" class="view">
+      <div class="section-banner" style="background-image: url('images/bg-pixel-game.jpg');">
+        <div class="banner-overlay"></div>
+        <div class="banner-inner">
+          <span class="tag-pill tag-blue">раздел 03 · health &amp; workload</span>
+          <h2>безопасность, здоровье и рабочая нагрузка артистов</h2>
+        </div>
+      </div>
+
+      <article class="content-card">
+        <div class="case-block">
+          <h3><span class="dot dot-blue"></span>Техническая и концертная безопасность</h3>
+          <p>
+            Проблемы с защитой артистов на площадках тянутся не один год. В октябре 2022 года на премии TMA Тэхёна (BTS) ударило током от неисправного наушника прямо во время выступления — он сам сказал об этом со сцены. А в сентябре 2026 года на концерте KATSEYE в Париже, когда участницы спустились к залу во время песни <em>«Timelapse»</em>, кто-то из толпы схватил Меган за грудь, а Даниэлу дёрнул за волосы. Охрана не вмешалась, официального заявления от HYBE x Geffen не последовало, и Меган пришлось самой писать фанатам на Weverse, прося уважать личные границы.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h3><span class="dot dot-pink"></span>Физические наказания в период стажировки</h3>
+          <p>
+            В августе 2025 года Субин из TXT прямо в эфире рассказал, как они с Тэхёном учились танцевать, когда были ещё школьниками (8-й и 10-й класс) в BigHit: «Нам прилетало, мы учились буквально через удары. Нам двоим ещё доставалось поменьше, были ребята, у которых получалось хуже». Ролик разошёлся по международным СМИ, но публичных комментариев от компании не последовало.
+          </p>
+        </div>
+
+        <!-- МАТЕМАТИЧЕСКОЕ СРАВНЕНИЕ 1: Камбэки 5-го поколения -->
+        <div class="case-block">
+          <h3><span class="dot dot-lime"></span>Конвейерный график релизов: сравнение групп 5-го поколения</h3>
+          <p>
+            Чтобы не опираться на догадки о переутомлении по фото, достаточно посчитать темп работы. За 469 дней (<strong>с 1 сентября 2025 по 13 декабря 2026 года</strong>) группа ILLIT выпустила 4 крупных релиза и около 12 релизов всего — в среднем новый релиз каждые 39 дней. Важный математический нюанс: сравнивать «сырые» числа без нормировки на размер группы (<em>N</em>) нельзя. У tripleS 10 релизов распределяются между 24 участницами в разных юнитах, а в ILLIT всю нагрузку на два рынка (Корея и Япония) тянут одни и те же 5 человек.
+          </p>
+
+          <div class="table-scroll">
+            <table class="phoning-table">
+              <thead>
+                <tr>
+                  <th>Группа (лейбл)</th>
+                  <th>Участниц (N)</th>
+                  <th>Крупные релизы</th>
+                  <th>Всего релизов</th>
+                  <th>Средний интервал</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight-pink">
+                  <td><strong>ILLIT</strong> (BELIFT LAB / HYBE)</td>
+                  <td>5</td>
+                  <td><strong>4</strong></td>
+                  <td>~12</td>
+                  <td>~39 дней</td>
+                </tr>
+                <tr class="row-highlight-blue">
+                  <td><strong>Hearts2Hearts</strong> (SM Ent.)</td>
+                  <td>8</td>
+                  <td>3</td>
+                  <td>13</td>
+                  <td>~36 дней</td>
+                </tr>
+                <tr class="row-highlight-lime">
+                  <td><strong>RESCENE</strong> (THE MUZE)</td>
+                  <td>5</td>
+                  <td>2</td>
+                  <td>11</td>
+                  <td>~43 дня</td>
+                </tr>
+                <tr class="row-highlight-lavender">
+                  <td><strong>tripleS</strong> (MODHAUS)</td>
+                  <td>24 <em>(юниты)</em></td>
+                  <td>3</td>
+                  <td>10</td>
+                  <td>~47 дней</td>
+                </tr>
+                <tr class="row-highlight-yellow">
+                  <td><strong>KiiiKiii</strong> (Starship Ent.)</td>
+                  <td>5</td>
+                  <td>2</td>
+                  <td>4</td>
+                  <td>~117 дней</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="math-callout">
+            <strong>Статистика выборки:</strong> среднее число релизов — <strong>10,0</strong>; медиана — <strong>11,0</strong>. По общему числу релизов Hearts2Hearts (SM) идут вровень с ILLIT, значит, высокий темп — черта крупных корпораций в целом, но по частоте крупных камбэков на состав из 5 человек ILLIT лидируют (в 2 раза чаще, чем KiiiKiii и RESCENE).
+          </p>
+        </div>
+
+        <!-- МАТЕМАТИЧЕСКОЕ СРАВНЕНИЕ 2: Волна пауз по здоровью -->
+        <div class="case-block">
+          <h3><span class="dot dot-lavender"></span>Волна перерывов по здоровью (февраль–август 2026)</h3>
+          <p>
+            Всего за полгода сразу <strong>5 участниц</strong> из трёх активных женских групп HYBE (из 16 артисток — это <strong>31,25% состава</strong>, почти каждая третья) прерывали работу по состоянию здоровья: Манон (бессрочная пауза с февраля), Мока (два перерыва за три месяца из-за тревожности и напряжения), Ким Чэвон (лечение болей в шее в больнице), София (пауза по рекомендации врачей с августа) и Меган (травма лодыжки в августе и сотрясение мозга в ноябре). В сумме четыре длительные паузы забрали около <strong>21 человеко-месяца</strong> работы за один год.
+          </p>
+
+          <div class="table-scroll">
+            <table class="phoning-table">
+              <thead>
+                <tr>
+                  <th>Группа (компания)</th>
+                  <th>Состав (N)</th>
+                  <th>Паузы по здоровью (2026)</th>
+                  <th>Доля состава</th>
+                  <th>Характер перерывов</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight-pink">
+                  <td><strong>KATSEYE</strong> (HYBE x Geffen)</td>
+                  <td>6</td>
+                  <td><strong>3</strong> (Манон, София, Меган)</td>
+                  <td><strong>50,0%</strong></td>
+                  <td>10+ мес., ~5 мес., отмены шоу</td>
+                </tr>
+                <tr class="row-highlight-blue">
+                  <td><strong>ILLIT</strong> (BELIFT LAB / HYBE)</td>
+                  <td>5</td>
+                  <td><strong>1</strong> (Мока — 2 раза)</td>
+                  <td><strong>20,0%</strong></td>
+                  <td>Апрель + 5 мес. (июнь–ноябрь)</td>
+                </tr>
+                <tr class="row-highlight-lavender">
+                  <td><strong>LE SSERAFIM</strong> (Source / HYBE)</td>
+                  <td>5</td>
+                  <td><strong>1</strong> (Ким Чэвон)</td>
+                  <td><strong>20,0%</strong></td>
+                  <td>~1 месяц (май–июнь)</td>
+                </tr>
+                <tr>
+                  <td><strong>BABYMONSTER</strong> (YG Ent.)</td>
+                  <td>7</td>
+                  <td>1 (Рами)</td>
+                  <td>14,3%</td>
+                  <td>Длительный перерыв</td>
+                </tr>
+                <tr>
+                  <td><strong>TWICE</strong> (JYP Ent.)</td>
+                  <td>9</td>
+                  <td>1 (Чэён)</td>
+                  <td>11,1%</td>
+                  <td>Пропуск части тура США</td>
+                </tr>
+                <tr class="row-highlight-lime">
+                  <td><strong>Hearts2Hearts</strong> (SM Ent.)</td>
+                  <td>8</td>
+                  <td>0</td>
+                  <td>0,0%</td>
+                  <td>Без длительных пауз в 2026</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Графики раздела 3 -->
+        <div class="two-col-grid">
+          <div class="phoning-box">
+            <div class="box-head">
+              <div class="oval-badge oval-blue">5th Gen Pace</div>
+              <span class="box-sub">СРАВНЕНИЕ РЕЛИЗОВ</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartSec3Gen5"></canvas>
+            </div>
+          </div>
+
+          <div class="phoning-box">
+            <div class="box-head">
+              <div class="oval-badge oval-pink">Hiatus Causes</div>
+              <span class="box-sub">ПРИЧИНЫ ПАУЗ В HYBE (2026)</span>
+            </div>
+            <div class="chart-wrap chart-sm">
+              <canvas id="chartSec3Hiatus"></canvas>
+            </div>
+            <p class="chart-note">Из 5 официальных случаев: 40% — физические травмы, 40% — тревожность и ментальное здоровье, 20% — общее состояние здоровья без уточнения.</p>
+          </div>
+        </div>
+
+        <!-- Видео раздела 3 -->
+        <h3 class="gallery-title">видеофрагменты · #video*</h3>
+        <div class="video-grid">
+          <div class="video-card">
+            <div class="photo-window-bar"><span>taehyung_tma2022.mp4</span><span class="win-x">×</span></div>
+            <video controls preload="metadata">
+              <source src="videos/sec3-tma-v.mp4" type="video/mp4" />
+            </video>
+            <p class="video-cap">Выступление BTS на премии TMA 2022 (неисправный наушник)</p>
+          </div>
+          <div class="video-card">
+            <div class="photo-window-bar"><span>soobin_txt_trainee.mp4</span><span class="win-x">×</span></div>
+            <video controls preload="metadata">
+              <source src="videos/sec3-soobin-txt.mp4" type="video/mp4" />
+            </video>
+            <p class="video-cap">Эфир Субина (TXT) о тренировках в стажёрские годы (август 2025)</p>
+          </div>
+        </div>
+
+        <!-- Официальные уведомления Weverse -->
+        <h3 class="gallery-title">официальные уведомления и СМИ · #photo*</h3>
+        <div class="photo-grid photo-grid-3">
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec3-megan-weverse.jpg" alt="Сообщение Меган на Weverse" data-filename="images/sec3-megan-weverse.jpg" /></div>
+            <figcaption>#Photo* · сообщение Меган после концерта в Париже</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec3-wion-txt.jpg" alt="Публикация WION о TXT" data-filename="images/sec3-wion-txt.jpg" /></div>
+            <figcaption>#Photo* · репортаж WION о словах Субина (TXT)</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec3-notice-manon.jpg" alt="Уведомление о паузе Манон" data-filename="images/sec3-notice-manon.jpg" /></div>
+            <figcaption>#Photo* · официальное уведомление о паузе Манон</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec3-notice-moka.jpg" alt="Уведомление BELIFT LAB о Моке" data-filename="images/sec3-notice-moka.jpg" /></div>
+            <figcaption>#Photo* · уведомление BELIFT LAB о паузе Моки</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec3-notice-chaewon.jpg" alt="Уведомление Source Music о Чэвон" data-filename="images/sec3-notice-chaewon.jpg" /></div>
+            <figcaption>#Photo* · уведомление Source Music о лечении Чэвон</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec3-notice-sophia.jpg" alt="Уведомление о Софии" data-filename="images/sec3-notice-sophia.jpg" /></div>
+            <figcaption>#Photo* · уведомление о графике Софии (август 2026)</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 4 ==================== -->
+    <section id="sec4" class="view">
+      <div class="section-banner" style="background-image: url('images/bg-phoning-3d.jpg');">
+        <div class="banner-overlay"></div>
+        <div class="banner-inner">
+          <span class="tag-pill tag-yellow">раздел 04 · scandals &amp; compliance</span>
+          <h2>корпоративные скандалы, утечки данных и финансовые риски</h2>
+        </div>
+      </div>
+
+      <article class="content-card">
+        <div class="case-block">
+          <h3><span class="dot dot-yellow"></span>Внутренние отчёты о конкурентах (18 000 страниц)</h3>
+          <p>
+            В октябре 2024 года на аудите в Национальной ассамблее Кореи всплыли еженедельные внутренние обзоры HYBE, которые рассылались напрямую топ-менеджерам, включая Бан Ши Хёка. Вместо сухой аналитики рынка там оказались жёсткие комментарии о внешности, росте и навыках артистов других компаний — досталось aespa, IVE, Stray Kids и даже несовершеннолетним стажёрам SM (будущим Hearts2Hearts, про которых в 2023 году написали, что «удивительно, но никто из них не красивый»). Ещё раньше, 2 декабря 2021 года, сам Бан Ши Хёк спрашивал Мин Хи Джин в переписке: «Вы ведь сможете растоптать aespa?». После парламентского скандала CEO HYBE пришлось публично извиниться и отстранить составителя отчётов.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h3><span class="dot dot-lime"></span>Аномальный скачок представительских расходов (отчёт KIND)</h3>
+          <p>
+            Если заглянуть в официальную отчётность HYBE на корейской бирже KIND (единицы измерения — тысячи вон), видно, насколько неравномерно росли статьи бюджета. За один год представительские расходы (<code>접대비</code>) подскочили с 683 млн до <strong>1,845 млрд вон (+170,1%, рост в 2,7 раза)</strong> — это в 4,25 раза быстрее темпа роста общих административных расходов и в 3,4 раза быстрее фонда зарплат.
+          </p>
+
+          <div class="table-scroll">
+            <table class="phoning-table">
+              <thead>
+                <tr>
+                  <th>Статья расходов (отчёт KIND)</th>
+                  <th>2021 (тыс. вон)</th>
+                  <th>2022 (тыс. вон)</th>
+                  <th>Прирост (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Общие административные расходы (합계)</td>
+                  <td>432 751 459</td>
+                  <td>605 731 453</td>
+                  <td>+40,0%</td>
+                </tr>
+                <tr>
+                  <td>Зарплаты сотрудников (급여)</td>
+                  <td>142 592 870</td>
+                  <td>213 661 370</td>
+                  <td>+49,8%</td>
+                </tr>
+                <tr>
+                  <td>Реклама и маркетинг (광고선전비)</td>
+                  <td>7 438 787</td>
+                  <td>10 953 632</td>
+                  <td>+47,3%</td>
+                </tr>
+                <tr class="row-highlight-blue">
+                  <td>Командировки и транспорт (여비교통비)</td>
+                  <td>4 863 301</td>
+                  <td>11 603 488</td>
+                  <td>+138,6%</td>
+                </tr>
+                <tr class="row-highlight-lime">
+                  <td><strong>Представительские расходы (접대비)</strong></td>
+                  <td><strong>683 056</strong></td>
+                  <td><strong>1 845 067</strong></td>
+                  <td><strong>+170,1% (×2,7)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="case-block">
+          <h3><span class="dot dot-blue"></span>Утечка данных о визе Ханни</h3>
+          <p>
+            В начале 2025 года, в разгар контрактного спора с ADOR, в СМИ попали закрытые детали рабочей визы E-6 участницы NewJeans Ханни — после чего в сети её начали называть «нелегалкой» (хотя 11 февраля 2025 года она оформила новую визу). В июле 2026 года против ADOR подали заявление в полицию Ёнсана по статье о нарушении Закона о защите персональных данных, и полиция начала проверку. По корейским законам за подобную утечку грозит до 5 лет тюрьмы или штраф до 50 млн вон.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h3><span class="dot dot-pink"></span>Уголовное дело об IPO 2020 года и репутация основателя</h3>
+          <p>
+            Самый серьёзный удар по бизнесу связан лично с основателем компании. В сентябре 2026 года полиция Сеула передала в прокуратуру дело против Бан Ши Хёка и ещё четырёх фигурантов: следствие считает, что перед выходом на биржу в 2020 году ранних инвесторов ввели в заблуждение, а участники схемы получили <strong>263,1 млрд вон (~$193,4 млн)</strong>, из которых 156,8 млрд пришлись лично на Бана (сам он обвинения отрицает). На фоне этого дела и провальных PR-эпизодов вроде вирусного видео из Лос-Анджелеса (август 2024) имя основателя стало для инвесторов прямым фактором риска: 8 декабря 2026 года, после допроса бывшего CFO прокуратурой, акции HYBE за одно утро упали на 3,22%.
+          </p>
+        </div>
+
+        <!-- Круговая диаграмма IPO + математическая карточка -->
+        <div class="two-col-grid">
+          <div class="phoning-box">
+            <div class="box-head">
+              <div class="oval-badge oval-pink">IPO Case · 263.1B</div>
+              <span class="box-sub">РАСПРЕДЕЛЕНИЕ ВЫГОДЫ (СЛЕДСТВИЕ)</span>
+            </div>
+            <div class="chart-wrap chart-sm">
+              <canvas id="chartSec4IPO"></canvas>
+            </div>
+          </div>
+
+          <div class="phoning-box">
+            <div class="box-head">
+              <div class="oval-badge oval-yellow">Key Ratios</div>
+              <span class="box-sub">МАСШТАБ ДЕЛА В ЦИФРАХ</span>
+            </div>
+            <div class="dotted-list">
+              <div class="dotted-row"><span class="d-key">Общая сумма дела</span><span class="d-val"><strong>263,1 млрд вон (~$193,4 млн)</strong></span></div>
+              <div class="dotted-row"><span class="d-key">Доля Бан Ши Хёка</span><span class="d-val">156,8 млрд вон (59,6%)</span></div>
+              <div class="dotted-row"><span class="d-key">Порог тяжкой статьи</span><span class="d-val">5 млрд вон (превышен в <strong>×52,6</strong>)</span></div>
+              <div class="dotted-row"><span class="d-key">Доля от прибыли Q2 2026</span><span class="d-val"><strong>91,7%</strong> всей операц. прибыли HYBE</span></div>
+              <div class="dotted-row"><span class="d-key">Реакция биржи 08.12.2026</span><span class="d-val"><strong>–3,22%</strong> за утро (до 168 200 вон)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="gallery-title">документы и отчётность · #photo*</h3>
+        <div class="photo-grid">
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec4-aespa-chat.jpg" alt="Эфир YTN с перепиской 2021 года" data-filename="images/sec4-aespa-chat.jpg" /></div>
+            <figcaption>#Photo* · эфир YTN: переписка от 2 декабря 2021 года</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec4-hybe-report-1.jpg" alt="Внутренние отчёты HYBE" data-filename="images/sec4-hybe-report-1.jpg" /></div>
+            <figcaption>#Photo* · еженедельные внутренние отчёты (18 000 страниц)</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec4-kind-report.jpg" alt="Официальный отчёт HYBE на бирже KIND" data-filename="images/sec4-kind-report.jpg" /></div>
+            <figcaption>#Photo* · отчёт HYBE на бирже KIND (строка 접대비 — в тыс. вон)</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec4-ipo-news.jpg" alt="Новость о передаче дела об IPO в прокуратуру" data-filename="images/sec4-ipo-news.jpg" /></div>
+            <figcaption>#Photo* · сообщение СМИ о передаче дела об IPO в прокуратуру</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== РАЗДЕЛ 5 ==================== -->
+    <section id="sec5" class="view">
+      <div class="section-banner" style="background-image: url('images/bg-pixel-sky.jpg');">
+        <div class="banner-overlay"></div>
+        <div class="banner-inner">
+          <span class="tag-pill tag-lavender">раздел 05 · finance &amp; market impact</span>
+          <h2>финансы, биржа и цена конфликтов</h2>
+        </div>
+      </div>
+
+      <article class="content-card">
+        <div class="case-block">
+          <h3><span class="dot dot-lavender"></span>Судебная статистика без однобокости</h3>
+          <p>
+            За 2024–2026 годы конфликт вокруг ADOR превратился в серию из почти двух десятков исков. Картина в судах неоднозначная — и для честного анализа важно фиксировать решения обеих сторон:
+          </p>
+
+          <div class="table-scroll">
+            <table class="phoning-table">
+              <thead>
+                <tr>
+                  <th>Судебный спор</th>
+                  <th>Сумма / предмет</th>
+                  <th>Решение 1-й инстанции</th>
+                  <th>Статус (дек. 2026)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight-lime">
+                  <td><strong>Мин Хи Джин vs HYBE</strong> (пут-опцион)</td>
+                  <td>~25,5 млрд вон</td>
+                  <td>Победа Мин Хи Джин (фев. 2026)</td>
+                  <td>Апелляция (слушание 13.01.2027)</td>
+                </tr>
+                <tr class="row-highlight-lime">
+                  <td><strong>Source Music &amp; BELIFT vs Мин Хи Джин</strong></td>
+                  <td>2,5 млрд вон (диффамация)</td>
+                  <td>Иски отклонены</td>
+                  <td>В апелляции</td>
+                </tr>
+                <tr class="row-highlight-lime">
+                  <td><strong>Креативный директор ILLIT vs Мин Хи Джин</strong></td>
+                  <td>100 млн вон</td>
+                  <td>Иск отклонён (авг.–сен. 2026)</td>
+                  <td>Решение в силе</td>
+                </tr>
+                <tr class="row-highlight-pink">
+                  <td><strong>ADOR vs NewJeans</strong> (контракты)</td>
+                  <td>Действительность контрактов</td>
+                  <td>Победа ADOR (контракты в силе)</td>
+                  <td>Апелляция; расторжение с Даниэлой</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <blockquote class="phoning-quote">
+            <span class="quote-badge">позиция юристов Sejong LLC (представители участниц)</span>
+            «Участницы уважают решение суда первой инстанции, однако утверждают, что в условиях полной утраты доверия к ADOR они не могут вернуться в компанию и продолжать нормальную деятельность, поэтому намерены обжаловать решение в апелляционном суде».
+          </blockquote>
+
+          <p>
+            В конце 2025 года ситуация дошла до выборочного подхода со стороны лейбла: пока обсуждалось возвращение части участниц, Даниэле направили уведомление о расторжении контракта — корейские юристы (LawTalk News) оценили такую тактику как рискованную с точки зрения злоупотребления правом.
+          </p>
+        </div>
+
+        <div class="case-block">
+          <h3><span class="dot dot-pink"></span>Удар по деньгам ADOR и парадокс «рекордной выручки»</h3>
+          <p>
+            Пока на акции всего HYBE влияют мировые туры и ожидания по BTS, в отчётах самого ADOR (где NewJeans были единственной группой) виден чистый математический эффект простоя: выручка лейбла рухнула со <strong>110,3 млрд вон</strong> в 2023 году до <strong>29,6 млрд</strong> в 2025-м (<strong>–73,2%</strong>), а в конце 2026 года лейбл ушёл в чистый убыток (<strong>–1,09 млрд вон</strong> за квартал).
+          </p>
+          <p>
+            В масштабах всей корпорации сработал парадокс маржинальности: несмотря на рекордную годовую выручку 2025 года ($1,86 млрд), операционная прибыль HYBE <strong>упала на 73%</strong>, а в IV квартале 2025 года чистый убыток вырос в <strong>5,28 раза</strong> — с 52 млрд до <strong>274,5 млрд вон</strong> (отчёт вышел 12 февраля 2026 года — в один день с проигрышем суда по пут-опциону на 25,5 млрд).
+          </p>
+        </div>
+
+        <!-- Графики раздела 5 -->
+        <div class="two-col-grid">
+          <div class="phoning-box">
+            <div class="box-head">
+              <div class="oval-badge oval-blue">Financial Shock</div>
+              <span class="box-sub">ВЫРУЧКА ADOR И УБЫТОК HYBE (МЛРД ВОН)</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chartSec5Finance"></canvas>
+            </div>
+          </div>
+
+          <div class="phoning-box">
+            <div class="box-head">
+              <div class="oval-badge oval-lavender">Court Outcomes</div>
+              <span class="box-sub">ИСХОДЫ 4 КЛЮЧЕВЫХ ДЕЛ (1-Я ИНСТАНЦИЯ)</span>
+            </div>
+            <div class="chart-wrap chart-sm">
+              <canvas id="chartSec5Courts"></canvas>
+            </div>
+            <p class="chart-note">В 3 из 4 ключевых споров первой инстанции (75%) иски структур HYBE были отклонены либо проиграны; в споре о контрактах NewJeans (25%) суд поддержал ADOR.</p>
+          </div>
+        </div>
+
+        <!-- Событийный анализ акций -->
+        <div class="case-block">
+          <h3><span class="dot dot-blue"></span>Событийный анализ акций KRX: 352820 (корреляция ≠ причинность)</h3>
+          <p>
+            Ошибочно списывать любое движение акций HYBE только на конфликт вокруг NewJeans: в феврале 2026 года бумаги даже обновили годовой пик в <strong>405 500 вон</strong>, прежде чем к декабрю просесть на <strong>–56,6%</strong> (до ~176 000 вон). Падение сложилось из трёх факторов сразу: провала маржинальности, потери высокоприбыльного актива ADOR и уголовного дела об IPO. При этом в конкретные дни громких новостей биржа реагировала мгновенно:
+          </p>
+
+          <div class="table-scroll">
+            <table class="phoning-table">
+              <thead>
+                <tr>
+                  <th>Дата</th>
+                  <th>Событие</th>
+                  <th>Реакция акций HYBE (KRX: 352820)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-highlight-pink">
+                  <td><strong>22 апреля 2024</strong></td>
+                  <td>Начало аудита ADOR и открытый конфликт с Мин Хи Джин</td>
+                  <td><strong>–7,81%</strong> за день (–12,17% за апрель)</td>
+                </tr>
+                <tr class="row-highlight-blue">
+                  <td><strong>29 ноября 2024</strong></td>
+                  <td>Пресс-конференция NewJeans о расторжении контрактов</td>
+                  <td><strong>–6,34%</strong> на открытии / –4,08% к закрытию</td>
+                </tr>
+                <tr class="row-highlight-yellow">
+                  <td><strong>Июль 2026</strong></td>
+                  <td>Отчёт за II кв.: рекордная выручка при обвале маржинальности</td>
+                  <td><strong>более –30%</strong> за два торговых дня</td>
+                </tr>
+                <tr class="row-highlight-lavender">
+                  <td><strong>8 декабря 2026</strong></td>
+                  <td>Допрос бывшего CFO прокуратурой по делу об IPO</td>
+                  <td><strong>–3,22%</strong> за утро (173 800 → 168 200 вон)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="gallery-title">публикации СМИ · #photo*</h3>
+        <div class="photo-grid">
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec5-mhj-25b-loss.jpg" alt="Новость о суде на 25,5 млрд и убытке 274,5 млрд вон" data-filename="images/sec5-mhj-25b-loss.jpg" /></div>
+            <figcaption>#Photo* · Naver (12.02.2026): иск на 25,5 млрд и убыток 274,5 млрд вон</figcaption>
+          </figure>
+          <figure class="photo-frame" data-lightbox>
+            <div class="photo-window-bar"><span class="win-x">×</span></div>
+            <div class="photo-inner"><img src="images/sec5-lawtalk-danielle.jpg" alt="Статья LawTalk News от 30.12.2025" data-filename="images/sec5-lawtalk-danielle.jpg" /></div>
+            <figcaption>#Photo* · LawTalk News (30.12.2025): юридическая оценка действий ADOR</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- Декоративная строка ввода Phoning внизу (как на 6-й картинке) -->
+    <div class="phoning-bar">
+      <span class="phoning-placeholder">исследование подготовлено для портфолио · 8 математический класс</span>
+      <button class="phoning-send" data-nav="home" title="наверх">➤</button>
+    </div>
+
+  </main>
+
+  <!-- Подвал с утверждённой подписью -->
+  <footer class="site-footer">
+    <p>made by Polina I. Taneva · 2026–2027</p>
+  </footer>
+
+  <!-- Модальное окно (увеличение фото по клику) -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+    <button id="lightboxClose" class="lightbox-close" aria-label="закрыть">×</button>
+    <img id="lightboxImg" src="" alt="" />
+    <p id="lightboxCap"></p>
+  </div>
+
+</body>
+</html>
